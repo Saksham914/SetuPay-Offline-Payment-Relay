@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SetuPay — Offline Payment Relay Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>SetuPay</h1>
+    <p class="tagline">Offline payment relay simulator — an encrypted payment packet hops
+      phone-to-phone until a bridge node with internet settles it exactly once.</p>
+  </header>
+
+  <main>
+    <section class="cards" id="analyticsCards" aria-label="Analytics"></section>
+
+    <section class="panel">
+      <h2>Create &amp; relay a payment</h2>
+      <form id="paymentForm">
+        <label>Sender
+          <select id="senderVpa" required></select>
+        </label>
+        <label>Receiver
+          <select id="receiverVpa" required></select>
+        </label>
+        <label>Amount (₹)
+          <input id="amount" type="number" min="0.01" step="0.01" value="500" required>
+        </label>
+        <label>Sender device
+          <select id="senderDeviceId"></select>
+        </label>
+        <label>TTL (max hops)
+          <input id="ttl" type="number" min="1" max="20" value="6" required>
+        </label>
+        <button type="submit" id="relayButton">Encrypt packet &amp; relay through mesh</button>
+      </form>
+      <p class="error" id="formError" role="alert"></p>
+      <div id="packetResult"></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Accounts</h2>
+        <table>
+          <thead><tr><th>VPA</th><th>Holder</th><th>Balance (₹)</th></tr></thead>
+          <tbody id="accountsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Mesh devices</h2>
+        <ul id="devicesList" class="devices"></ul>
+        <h3>Links (cost = link quality)</h3>
+        <ul id="linksList" class="links"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Transaction ledger</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Sender</th><th>Receiver</th><th>Amount (₹)</th>
+              <th>Status</th><th>Hops</th><th>Route</th><th>Time</th></tr>
+        </thead>
+        <tbody id="ledgerBody"></tbody>
+      </table>
+      <p class="empty" id="ledgerEmpty">No transactions yet — relay a payment above.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Simulation only: no real UPI, Bluetooth, or money is involved.
+      Packets are hybrid-encrypted (AES-256-GCM + RSA-OAEP); relay devices see only ciphertext.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
