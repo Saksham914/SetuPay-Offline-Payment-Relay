@@ -1,19 +1,11 @@
-# Render blueprint for SetuPay (Docker web service).
-# Set the database variables in the Render dashboard; never commit real values.
+# Render blueprint for SetuPay (Docker web service, free plan).
+# Demo deployment: runs on in-memory H2, so balances and transactions reset
+# to the seeded demo data whenever the service restarts.
+# For persistent data, set SPRING_PROFILES_ACTIVE=postgres and the
+# SPRING_DATASOURCE_* variables in the Render dashboard instead.
 services:
   - type: web
     name: setupay
     runtime: docker
     plan: free
     healthCheckPath: /
-    envVars:
-      # Remove the postgres profile lines below to run on in-memory H2 instead
-      # (data resets whenever the service restarts).
-      - key: SPRING_PROFILES_ACTIVE
-        value: postgres
-      - key: SPRING_DATASOURCE_URL
-        sync: false
-      - key: SPRING_DATASOURCE_USERNAME
-        sync: false
-      - key: SPRING_DATASOURCE_PASSWORD
-        sync: false
