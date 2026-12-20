@@ -3,7 +3,7 @@
 > What if a payment could travel phone-to-phone, without internet, until
 > someone with connectivity submits it to the bank?
 
-**Live demo:** _add your deployed link here_
+**Live demo:** https://setupay-9w4g.onrender.com (free tier — first load may take ~1 minute to wake; demo data resets on restart)
 
 SetuPay is a backend simulation of an offline-first payment system. The
 sender creates a hybrid-encrypted payment packet on an offline device.
